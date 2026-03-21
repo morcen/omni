@@ -1,3 +1,5 @@
+[![Tests](https://github.com/morcen/laravel-omni/actions/workflows/tests.yml/badge.svg)](https://github.com/morcen/laravel-omni/actions/workflows/tests.yml)
+
 # Laravel Omni
 
 Laravel Omni is a lightweight in-app dashboard for Laravel applications. It gives you a browser-based view into common application diagnostics and exposes a small set of safe workflow helpers, so you can inspect your app without bouncing between multiple Artisan commands.
