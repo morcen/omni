@@ -2,7 +2,7 @@
 
 # Omni | The Artisan UI
 
-![Omni Dashboard](https://drive.usercontent.google.com/uc?id=1ThRdPYyLH9qnXHxu2PwGf5ayu8K-d7YD&export=view))
+![Omni Dashboard](https://drive.usercontent.google.com/uc?id=1ThRdPYyLH9qnXHxu2PwGf5ayu8K-d7YD&export=view)
 
 Omni is a lightweight in-app dashboard for Laravel applications. It gives you a browser-based view into common application diagnostics and exposes a small set of safe workflow helpers, so you can inspect your app without bouncing between multiple Artisan commands.
 
