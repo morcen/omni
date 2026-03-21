@@ -1,8 +1,8 @@
 [![Tests](https://github.com/morcen/laravel-omni/actions/workflows/tests.yml/badge.svg)](https://github.com/morcen/laravel-omni/actions/workflows/tests.yml)
 
-# Laravel Omni
+# Omni | The Artisan UI
 
-Laravel Omni is a lightweight in-app dashboard for Laravel applications. It gives you a browser-based view into common application diagnostics and exposes a small set of safe workflow helpers, so you can inspect your app without bouncing between multiple Artisan commands.
+Omni is a lightweight in-app dashboard for Laravel applications. It gives you a browser-based view into common application diagnostics and exposes a small set of safe workflow helpers, so you can inspect your app without bouncing between multiple Artisan commands.
 
 At the moment, Omni focuses on:
 
@@ -215,7 +215,7 @@ The current UI already includes placeholders for future sections:
 - Cache
 - Config
 
-If you want to contribute, these are strong candidates for follow-up work.
+The full project roadmap, including milestone tasks and the release schedule, lives in [ROADMAP.md](ROADMAP.md).
 
 ## Security
 
