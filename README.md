@@ -24,7 +24,7 @@ Some sections are already scaffolded in the UI but are not implemented yet: `Log
 Install the package with Composer:
 
 ```bash
-composer require morcen/laravel-omni
+composer require morcen/omni
 ```
 
 The service provider is auto-discovered by Laravel.
@@ -52,7 +52,8 @@ The dashboard summarizes useful application state in one place:
 - Registered scheduled tasks and their next run time
 - Registered events and listener counts
 
-(find screenshot above)
+![Omni Dashboard](https://drive.usercontent.google.com/uc?id=1ThRdPYyLH9qnXHxu2PwGf5ayu8K-d7YD&export=view)
+
 
 ### Routes
 
