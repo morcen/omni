@@ -9,21 +9,35 @@ class RoutesCacheController
 {
     public function cache(): JsonResponse
     {
-        $exitCode = Artisan::call('route:cache');
+        try {
+            $exitCode = Artisan::call('route:cache');
 
-        return response()->json([
-            'success' => $exitCode === 0,
-            'output' => trim(Artisan::output()),
-        ]);
+            return response()->json([
+                'success' => $exitCode === 0,
+                'output'  => trim(Artisan::output()),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'output'  => $e->getMessage(),
+            ]);
+        }
     }
 
     public function clear(): JsonResponse
     {
-        $exitCode = Artisan::call('route:clear');
+        try {
+            $exitCode = Artisan::call('route:clear');
 
-        return response()->json([
-            'success' => $exitCode === 0,
-            'output' => trim(Artisan::output()),
-        ]);
+            return response()->json([
+                'success' => $exitCode === 0,
+                'output'  => trim(Artisan::output()),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'output'  => $e->getMessage(),
+            ]);
+        }
     }
 }

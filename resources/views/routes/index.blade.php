@@ -3,6 +3,11 @@
 @section('title', 'Routes')
 
 @section('content')
+@if($error)
+<div class="mb-4 px-4 py-3 rounded border bg-red-900 border-red-700 text-red-200 text-sm">
+    {{ $error }}
+</div>
+@endif
 <div x-data="routesApp()" x-cloak>
 
     {{-- Header --}}
@@ -242,14 +247,11 @@ function routesApp() {
         async runAction(url) {
             this.loading = true;
             try {
-                const token = decodeURIComponent(
-                    (document.cookie.match(/XSRF-TOKEN=([^;]+)/) || [])[1] ?? ''
-                );
                 const res = await fetch(url, {
                     method: 'POST',
                     headers: {
                         'Accept': 'application/json',
-                        'X-XSRF-TOKEN': token,
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
                     },
                 });
                 const data = await res.json();
