@@ -17,11 +17,15 @@ class ScheduleInspector
         $tasks  = [];
 
         foreach ($events as $event) {
-            $tasks[] = [
-                'description' => $event->getSummaryForDisplay(),
-                'expression'  => $event->getExpression(),
-                'next_run'    => $event->nextRunDate()->toDateTimeString(),
-            ];
+            try {
+                $tasks[] = [
+                    'description' => $event->getSummaryForDisplay(),
+                    'expression'  => $event->getExpression(),
+                    'next_run'    => $event->nextRunDate()->toDateTimeString(),
+                ];
+            } catch (\Throwable) {
+                // Skip events that cannot be introspected.
+            }
         }
 
         return [

@@ -22,6 +22,10 @@ class MakeController
             return response()->json(['success' => false, 'output' => 'Model name is required.']);
         }
 
+        if (! preg_match('/^[A-Za-z_][A-Za-z0-9_\/\\\\]*$/', $name)) {
+            return response()->json(['success' => false, 'output' => 'Invalid model name. Use letters, numbers, underscores, and forward slashes only.']);
+        }
+
         $flags = [
             'all'          => '--all',
             'controller'   => '--controller',
@@ -48,11 +52,18 @@ class MakeController
             }
         }
 
-        $exitCode = Artisan::call('make:model', $args);
+        try {
+            $exitCode = Artisan::call('make:model', $args);
 
-        return response()->json([
-            'success' => $exitCode === 0,
-            'output'  => trim(Artisan::output()),
-        ]);
+            return response()->json([
+                'success' => $exitCode === 0,
+                'output'  => trim(Artisan::output()),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'output'  => $e->getMessage(),
+            ]);
+        }
     }
 }

@@ -11,8 +11,15 @@ class RoutesController
 
     public function index(): View
     {
-        $routes = $this->inspector->collect();
+        try {
+            $routes = $this->inspector->collect();
+            $error = null;
+        } catch (\Throwable $e) {
+            report($e);
+            $routes = [];
+            $error = 'Could not load routes. Check the application logs for details.';
+        }
 
-        return view('omni::routes.index', compact('routes'));
+        return view('omni::routes.index', compact('routes', 'error'));
     }
 }

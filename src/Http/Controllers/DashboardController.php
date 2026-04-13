@@ -43,7 +43,9 @@ class DashboardController
     {
         try {
             return $fn();
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            report($e);
+
             return $fallback;
         }
     }
