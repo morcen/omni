@@ -205,7 +205,7 @@ function makeModelApp() {
         applyAll() {
             this.form.all = !this.form.all;
             if (this.form.all) {
-                ['controller','factory','migration','policy','seed','pivot','morph_pivot','resource','api','requests'].forEach(k => this.form[k] = false);
+                ['controller','factory','migration','policy','seed','pivot','morph_pivot','resource','api','requests','test','pest','phpunit'].forEach(k => this.form[k] = false);
             }
         },
 
@@ -251,6 +251,13 @@ function makeModelApp() {
 
         async generate() {
             if (!this.form.name.trim() || this.loading) return;
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+            if (!csrfToken) {
+                this.showToast(false, 'CSRF token not found. Ensure the layout includes <meta name="csrf-token">.');
+                return;
+            }
+
             this.loading = true;
             this.toast.visible = false;
 
@@ -259,7 +266,7 @@ function makeModelApp() {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                        'X-CSRF-TOKEN': csrfToken,
                         'Accept': 'application/json',
                     },
                     body: JSON.stringify(this.form),
