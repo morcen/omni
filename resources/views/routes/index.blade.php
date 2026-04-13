@@ -159,13 +159,13 @@ function routesApp() {
                 }
 
                 // --name=foo
-                if (f.name && !route.name.toLowerCase().includes(f.name.toLowerCase())) return false;
+                if (f.name && !(route.name ?? '').toLowerCase().includes(f.name.toLowerCase())) return false;
 
                 // --action=Controller
-                if (f.action && !route.action.toLowerCase().includes(f.action.toLowerCase())) return false;
+                if (f.action && !(route.action ?? '').toLowerCase().includes(f.action.toLowerCase())) return false;
 
                 // --middleware=auth
-                if (f.middleware && !route.middleware.toLowerCase().includes(f.middleware.toLowerCase())) return false;
+                if (f.middleware && !(route.middleware ?? '').toLowerCase().includes(f.middleware.toLowerCase())) return false;
 
                 // --domain=example.com
                 if (f.domain && !route.domain.toLowerCase().includes(f.domain.toLowerCase())) return false;
